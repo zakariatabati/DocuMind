@@ -3,14 +3,17 @@ from pathlib import Path
 
 
 @dataclass(frozen=True)
-class PageContent:
-    """Extracted text and metadata for one PDF page."""
+class Document:
+    """Text and metadata for one source document or page."""
 
     text: str
     metadata: dict[str, str | int]
 
 
-def load_pdf(pdf_path: str | Path) -> list[PageContent]:
+PageContent = Document
+
+
+def load_pdf(pdf_path: str | Path) -> list[Document]:
     """Extract text from a PDF, returning one record per page.
 
     Returns an empty list for a PDF with no pages. Raises FileNotFoundError
@@ -32,7 +35,7 @@ def load_pdf(pdf_path: str | Path) -> list[PageContent]:
     try:
         filename = path.name
         return [
-            PageContent(
+            Document(
                 text=page.get_text("text"),
                 metadata={"filename": filename, "page_number": page_number},
             )
